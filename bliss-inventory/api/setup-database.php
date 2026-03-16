@@ -29,6 +29,7 @@ $sql = "CREATE TABLE IF NOT EXISTS products (
     name VARCHAR(255) NOT NULL,
     price DECIMAL(10, 2) NOT NULL,
     quantity INT DEFAULT 0,
+    category VARCHAR(255) NOT NULL DEFAULT 'Misc',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )";
 
@@ -38,24 +39,36 @@ if ($conn->query($sql) === TRUE) {
     die("Error creating table: " . $conn->error);
 }
 
+// Ensure category column exists
+$checkCategory = $conn->query("SHOW COLUMNS FROM products LIKE 'category'");
+if (!$checkCategory || $checkCategory->num_rows === 0) {
+    $alter = "ALTER TABLE products ADD COLUMN category VARCHAR(255) NOT NULL DEFAULT 'Misc'";
+    if ($conn->query($alter) === TRUE) {
+        echo "Added missing 'category' column to 'products' table.<br>";
+    } else {
+        die("Error adding category column: " . $conn->error);
+    }
+}
+
 // Insert sample data if table is empty
 $check = $conn->query("SELECT COUNT(*) as count FROM products");
 $row = $check->fetch_assoc();
 
 if ($row['count'] == 0) {
     $sample_data = [
-        ['Product 1', 10.00, 50],
-        ['Product 2', 15.00, 30],
-        ['Product 3', 20.00, 25],
-        ['Product 4', 25.00, 40],
-        ['Product 5', 30.00, 15]
+        ['Product 1', 10.00, 50, 'Processors'],
+        ['Product 2', 15.00, 30, 'Memory/RAM'],
+        ['Product 3', 20.00, 25, 'Graphics card/Video card'],
+        ['Product 4', 25.00, 40, 'Monitor'],
+        ['Product 5', 30.00, 15, 'Power supply']
     ];
 
     foreach ($sample_data as $data) {
         $name = $conn->real_escape_string($data[0]);
         $price = $data[1];
         $quantity = $data[2];
-        $sql = "INSERT INTO products (name, price, quantity) VALUES ('$name', $price, $quantity)";
+        $category = $conn->real_escape_string($data[3]);
+        $sql = "INSERT INTO products (name, price, quantity, category) VALUES ('$name', $price, $quantity, '$category')";
         if (!$conn->query($sql)) {
             echo "Error inserting data: " . $conn->error . "<br>";
         }

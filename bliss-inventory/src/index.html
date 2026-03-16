@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bliss Inventory - Product Management</title>
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/style.css?v=3">
 </head>
 <body>
     <header>
@@ -14,12 +14,24 @@
         <div id="button-container">
             <button id="add-product-btn" class="btn-add-product">Add Product</button>
             <div id="search-container">
-                <input 
-                    type="text" 
-                    id="search-bar" 
-                    class="search-input" 
-                    placeholder="Search products..."
-                >
+                <div class="filter-field">
+                    <label for="search-bar">Search</label>
+                    <input 
+                        type="text" 
+                        id="search-bar" 
+                        class="search-input" 
+                        placeholder="Search products..."
+                    >
+                </div>
+                <div class="filter-field">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter" class="search-input">
+                        <option value="">Filter by category</option>
+                    </select>
+                </div>
+                <div class="filter-action">
+                    <button id="clear-filter-btn" class="btn-clear-filter">Clear Filters</button>
+                </div>
             </div>
         </div>
         
@@ -39,6 +51,12 @@
                     <div class="form-group">
                         <label for="product-quantity">Quantity:</label>
                         <input type="number" id="product-quantity" name="product-quantity" step="1" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Category:</label>
+                        <select id="product-category" name="product-category" required>
+                            <option value="">Select category</option>
+                        </select>
                     </div>
                     <button type="submit" class="btn-submit">Add Product</button>
                 </form>
@@ -64,6 +82,12 @@
                         <label for="edit-product-quantity">Quantity:</label>
                         <input type="number" id="edit-product-quantity" name="product-quantity" step="1" min="0" required>
                     </div>
+                    <div class="form-group">
+                        <label for="edit-product-category">Category:</label>
+                        <select id="edit-product-category" name="product-category" required>
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
                     <button type="submit" class="btn-submit">Save Changes</button>
                 </form>
                 <div id="edit-form-message"></div>
@@ -77,6 +101,6 @@
     <footer>
         <p>&copy; 2026 Bliss Inventory. All rights reserved.</p>
     </footer>
-    <script src="scripts/main.js"></script>
+    <script src="scripts/main.js?v=3"></script>
 </body>
 </html>

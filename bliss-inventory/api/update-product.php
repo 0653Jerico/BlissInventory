@@ -17,6 +17,7 @@ try {
     $name = isset($_POST['name']) ? trim($_POST['name']) : '';
     $price = isset($_POST['price']) ? floatval($_POST['price']) : 0;
     $quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 0;
+    $category = isset($_POST['category']) ? trim($_POST['category']) : '';
     
     // Validate inputs
     if ($id <= 0) {
@@ -35,15 +36,19 @@ try {
         throw new Exception("Quantity cannot be negative");
     }
     
+    if (empty($category)) {
+        throw new Exception("Product category is required");
+    }
+    
     // Update product in database
-    $sql = "UPDATE products SET name = ?, price = ?, quantity = ? WHERE id = ?";
+    $sql = "UPDATE products SET name = ?, price = ?, quantity = ?, category = ? WHERE id = ?";
     $stmt = $conn->prepare($sql);
     
     if (!$stmt) {
         throw new Exception("Prepare failed: " . $conn->error);
     }
     
-    $stmt->bind_param("sdii", $name, $price, $quantity, $id);
+    $stmt->bind_param("sdisi", $name, $price, $quantity, $category, $id);
     
     if (!$stmt->execute()) {
         throw new Exception("Execute failed: " . $stmt->error);
